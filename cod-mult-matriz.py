@@ -5,7 +5,7 @@ def contar(itens):
     # Somo 1 para cada item que encontro na lista.
     total = 0
     for item in itens:
-        total += 1
+        total = total + 1
     return total
 
 
@@ -35,20 +35,23 @@ def validar_matriz(matriz):
     except (TypeError, IndexError, KeyError):
         return None, "Use uma lista de linhas preenchidas com números."
 
+    # None quer dizer que a matriz passou na validação.
     return [linhas, colunas], None
 
 
 def multiplicar_matrizes(a, b):
     dimensoes_a, erro = validar_matriz(a)
-    if erro:
+    if erro is not None:
         return {"erro": "Matriz A. " + erro}
 
     dimensoes_b, erro = validar_matriz(b)
-    if erro:
+    if erro is not None:
         return {"erro": "Matriz B. " + erro}
 
-    linhas_a, colunas_a = dimensoes_a
-    linhas_b, colunas_b = dimensoes_b
+    linhas_a = dimensoes_a[0]
+    colunas_a = dimensoes_a[1]
+    linhas_b = dimensoes_b[0]
+    colunas_b = dimensoes_b[1]
     if colunas_a != linhas_b:
         return {"erro": "O número de colunas de A deve ser igual ao de linhas de B."}
 
@@ -74,7 +77,7 @@ def multiplicar_matrizes(a, b):
                 valor_a = linha_a[k]
                 valor_b = b[k][j]
                 produto = valor_a * valor_b
-                soma += produto
+                soma = soma + produto
 
                 conta_do_par = {
                     "a": valor_a,
@@ -83,7 +86,7 @@ def multiplicar_matrizes(a, b):
                     "acumulado": soma,
                 }
                 termos += [conta_do_par]
-                k += 1
+                k = k + 1
 
             # Guardo a soma na matriz e a conta para mostrar no site.
             linha_resultado += [soma]
@@ -94,15 +97,20 @@ def multiplicar_matrizes(a, b):
                 "valor": soma,
             }
             passos += [conta_da_posicao]
-            j += 1
+            j = j + 1
 
         resultado += [linha_resultado]
-        i += 1
+        i = i + 1
 
+    dimensoes_c = [linhas_a, colunas_b]
     return {
         "resultado": resultado,
         "passos": passos,
-        "dimensoes": {"a": dimensoes_a, "b": dimensoes_b, "c": [linhas_a, colunas_b]},
+        "dimensoes": {
+            "a": dimensoes_a,
+            "b": dimensoes_b,
+            "c": dimensoes_c,
+        },
     }
 
 
