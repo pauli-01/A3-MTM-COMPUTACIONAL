@@ -1,8 +1,9 @@
-"""MatrizLab A3 — Multiplicação de matrizes em Python."""
+"""MatrizLab A3"""
 
 
 def contar(itens):
-    # Somo 1 para cada item que encontro na lista.
+    # Soma 1 para cada item que encontro na lista
+    # Define qual a porporção da matriz
     total = 0
     for item in itens:
         total = total + 1
@@ -10,14 +11,16 @@ def contar(itens):
 
 
 def validar_matriz(matriz):
+    # Define se a matriz A e a matriz B são compativeis para a multiplicação
+    
     limite = 1_000_000_000_000
-
+    # Limite de 1 trilhão para cada numero da matriz
     try:
         linhas = contar(matriz)
         if linhas < 1 or linhas > 6:
             return None, "A matriz precisa ter de 1 a 6 linhas."
 
-        # A primeira linha serve de referência para as outras.
+        # A primeira linha serve de referência para as outras
         colunas = contar(matriz[0])
         if colunas < 1 or colunas > 6:
             return None, "A matriz precisa ter de 1 a 6 colunas."
@@ -35,11 +38,12 @@ def validar_matriz(matriz):
     except (TypeError, IndexError, KeyError):
         return None, "Use uma lista de linhas preenchidas com números."
 
-    # None quer dizer que a matriz passou na validação.
+    # None quer dizer que a matriz passou na validação
     return [linhas, colunas], None
 
 
 def multiplicar_matrizes(a, b):
+    # Função principal onde ocorre a multiplicação
     dimensoes_a, erro = validar_matriz(a)
     if erro is not None:
         return {"erro": "Matriz A. " + erro}
@@ -58,20 +62,20 @@ def multiplicar_matrizes(a, b):
     resultado = []
     passos = []
 
-    # i é a linha de A que estou usando.
+    # i é a linha de A
     i = 0
     while i < linhas_a:
         linha_a = a[i]
         linha_resultado = []
 
-        # j é a coluna de B que estou usando.
+        # j é a coluna de B
         j = 0
         while j < colunas_b:
-            # Cada posição de C começa com uma soma nova.
+            # Cada posição de C começa com uma soma nova
             soma = 0
             termos = []
 
-            # k anda na linha de A e na coluna de B ao mesmo tempo.
+            # k anda na linha de A e na coluna de B ao mesmo tempo
             k = 0
             while k < colunas_a:
                 valor_a = linha_a[k]
@@ -88,7 +92,7 @@ def multiplicar_matrizes(a, b):
                 termos += [conta_do_par]
                 k = k + 1
 
-            # Guardo a soma na matriz e a conta para mostrar no site.
+            # Guarda a soma na matriz e a conta para mostrar no site
             linha_resultado += [soma]
             conta_da_posicao = {
                 "linha": i + 1,
